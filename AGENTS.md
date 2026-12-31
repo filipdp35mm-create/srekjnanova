@@ -4,13 +4,13 @@ This document describes the project for developers and AI agents working on this
 
 ## Project Overview
 
-A one-page romantic New Year card: a red rose on white, a New Year wish, and the question "Do you love me?" with Yes and No buttons. There is no backend and answers are not stored or sent anywhere. The owner plans to keep building on it.
+A personal New Year gift with a red rose, a New Year wish, and a pass-and-play couples game. The first screen keeps the playful "Do you love me?" prompt; after the answer, the game runs ten alternating answer-and-guess rounds. There is no backend and answers are not stored or sent anywhere.
 
-- `src/content.ts` holds all visible wording. Change copy there, not in components.
-- `src/routes/index.tsx` is the card. "Yes" shows the reply and falling petals. Each "No" advances through `noSteps` and enlarges "Yes"; the last step counts as a yes.
+- `src/content.ts` holds all visible wording, player names, and game questions. Change copy there, not in components.
+- `src/routes/index.tsx` contains the gift and game flow. "Yes" shows the reply and opens the game; each "No" advances through `noSteps`, with the last step counting as yes. The game alternates a private answer and a guess on one shared phone, reveals the result, and tracks scores locally.
 - `src/components/falling-petals.tsx` renders petals from fixed values, not random ones, so renders are repeatable.
-- `public/img/rose.png` is served through the Netlify Image CDN. Its background is white, so keep the page background pure white or replace it with a transparent image.
-- The palette is white with red accents, set in `src/styles.css`. Fonts are Grand Hotel (`font-display`) and Nunito, self-hosted with Fontsource.
+- `public/img/rose.png` is the original rose artwork. `public/img/rose-night.png` is its transparent-background version for the dark game theme. Both are served through the Netlify Image CDN.
+- The original card used a white-and-red palette; the current game uses a dark burgundy palette with rose accents, set in `src/styles.css`. Fonts are Grand Hotel (`font-display`) and Nunito, self-hosted with Fontsource.
 
 ### Tech Stack
 

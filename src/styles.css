@@ -202,3 +202,194 @@ code {
     animation: none;
   }
 }
+
+/* The gift's secret-game atmosphere */
+.mystery-page {
+  isolation: isolate;
+  color: #fff4f2;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(133, 32, 49, 0.32), transparent 38%),
+    radial-gradient(ellipse at 85% 82%, rgba(78, 18, 38, 0.32), transparent 36%),
+    linear-gradient(145deg, #160b13 0%, #26101b 48%, #100a12 100%);
+}
+
+.mystery-page::before,
+.mystery-page::after {
+  position: absolute;
+  z-index: -1;
+  width: 24rem;
+  height: 24rem;
+  border: 1px solid rgba(238, 172, 177, 0.08);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.mystery-page::before {
+  top: -15rem;
+  left: -10rem;
+  box-shadow: 0 0 0 2.5rem rgba(238, 172, 177, 0.018), 0 0 0 5rem rgba(238, 172, 177, 0.012);
+}
+
+.mystery-page::after {
+  right: -14rem;
+  bottom: -17rem;
+  box-shadow: 0 0 0 2.5rem rgba(238, 172, 177, 0.018), 0 0 0 5rem rgba(238, 172, 177, 0.012);
+}
+
+.mystery-grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: rgba(244, 190, 194, 0.72);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.mystery-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.mystery-rose {
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+  animation: rose-sway 7s ease-in-out infinite alternate;
+}
+
+.rose-halo {
+  position: absolute;
+  inset: 12% 0 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(185, 42, 67, 0.28), transparent 68%);
+  filter: blur(22px);
+}
+
+.mystery-panel {
+  border: 1px solid rgba(237, 173, 180, 0.2);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg, rgba(76, 27, 43, 0.72), rgba(31, 15, 27, 0.88));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+}
+
+.mystery-primary {
+  border: 1px solid rgba(255, 210, 213, 0.22) !important;
+  color: #fff8f6 !important;
+  background: linear-gradient(135deg, #a92b43, #762039) !important;
+  box-shadow: 0 8px 24px rgba(119, 25, 48, 0.3);
+}
+
+.mystery-primary:hover {
+  background: linear-gradient(135deg, #bd3852, #8b2844) !important;
+}
+
+.mystery-primary:disabled {
+  opacity: 0.35;
+}
+
+.mystery-secondary {
+  border: 1px solid rgba(239, 191, 195, 0.38) !important;
+  color: #f8dfe1 !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+.mystery-secondary:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.mystery-choice {
+  display: flex;
+  min-height: 3.8rem;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid rgba(241, 202, 205, 0.16);
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+  color: rgba(255, 245, 243, 0.84);
+  background: rgba(12, 7, 12, 0.24);
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.mystery-choice:hover {
+  border-color: rgba(244, 184, 191, 0.48);
+  background: rgba(139, 42, 64, 0.18);
+  transform: translateY(-1px);
+}
+
+.mystery-choice.is-selected {
+  border-color: #d87988;
+  color: #fff;
+  background: rgba(164, 47, 72, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(216, 121, 136, 0.2);
+}
+
+.choice-number {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(238, 178, 185, 0.24);
+  border-radius: 50%;
+  color: #e9aab3;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+}
+
+.mystery-seal {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border: 1px solid rgba(245, 186, 194, 0.38);
+  border-radius: 50%;
+  color: #f0b2bc;
+  background: radial-gradient(circle, rgba(162, 49, 75, 0.42), rgba(69, 24, 42, 0.4));
+  box-shadow: 0 0 45px rgba(169, 43, 67, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.035);
+}
+
+.reveal-card {
+  min-width: 0;
+  border: 1px solid rgba(239, 190, 195, 0.14);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  color: rgba(255, 245, 243, 0.88);
+  background: rgba(12, 7, 12, 0.22);
+}
+
+.mystery-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 232, 233, 0.65);
+  font-size: 0.75rem;
+  transition: color 150ms ease;
+}
+
+.mystery-back:hover {
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .mystery-page {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery-rose,
+  .mystery-choice {
+    animation: none;
+    transition: none;
+  }
+}
